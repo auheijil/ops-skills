@@ -14,6 +14,11 @@
 | [`google-ops`](skills/google-ops/SKILL.md) | Google Cloud & Firebase ecosystem management. One-click OAuth 2.0 credentials extraction (`AUTH_GOOGLE_ID/SECRET`), API enablement, Cloud Run & Storage. | `gcloud oauth-client-credentials`, `gcloud services`, `gcloud run`, `firebase` |
 | [`creem-ops`](skills/creem-ops/SKILL.md) | Creem global payments & Merchant of Record (MoR) operations. Product pricing, recurring subscriptions, checkout sessions, customer portal & webhook access sync. | `creem products`, `creem checkouts`, `creem subscriptions`, `creem customers` |
 | [`resend-ops`](skills/resend-ops/SKILL.md) | Modern transactional & marketing email platform operations. React Email template rendering, domain DNS verification (DKIM/SPF), contact audience & webhook event streaming. | `resend emails send`, `resend domains`, `resend contacts`, `resend webhooks` |
+| [`cloudflare-ops`](skills/cloudflare-ops/SKILL.md) | Cloudflare fullstack edge compute, unified API CLI (`cf`), Workers/Pages deployment, D1/KV/R2 storage, Cloudflare Tunnel & Zero Trust Access. | `cf cli search`, `wrangler deploy`, `wrangler d1`, `cloudflared tunnel` |
+| [`site-launch-ops`](skills/site-launch-ops/SKILL.md) | End-to-end pre-launch SOP for static & fullstack sites: secret scanning, GitHub Private repo setup, Cloudflare Pages/Workers/D1 config, on-page SEO & QA audit scripts. | `scan-secrets.mjs`, `audit-prelaunch-seo.mjs`, `wrangler pages deploy` |
+| [`spaceship-ops`](skills/spaceship-ops/SKILL.md) | Spaceship.com domain lifecycle, Nameserver switching (e.g., to Cloudflare), batch DNS record management & async operations via official REST API. | `spaceship.dev/api/v1`, Nameservers, DNS Records |
+| [`stripe-ops`](skills/stripe-ops/SKILL.md) | Stripe payments integration, local webhook forwarding & signature debugging, test event triggers, live API logs & fixtures orchestration. | `stripe listen`, `stripe trigger`, `stripe logs tail`, `stripe fixtures` |
+| [`waffo-ops`](skills/waffo-ops/SKILL.md) | Waffo Pancake global payments & Merchant of Record (MoR) operations: CLI webhook forwarding, RSA-SHA256 signing, hosted checkout & subscriptions. | `pancake login`, `pancake listen`, `@waffo/pancake-ts` |
 
 ---
 
@@ -84,6 +89,33 @@ Transactional email automation & deliverability:
 - **DNS Verification**: Validates DKIM, SPF, and DMARC records for custom domains.
 - **Audience & Contacts**: CSV import, segmentation, and broadcast campaigns.
 - **Local Webhook Listen**: Tunnel-free webhook event streaming during local development.
+
+### 7. `cloudflare-ops`
+Fullstack Cloudflare edge operations & API automation:
+- **Unified `cf` & `wrangler` CLI**: Natural-language API discovery (`cf cli search`), Workers & Pages local dev and production deployment.
+- **Edge Storage**: D1 SQL migrations, KV namespaces, R2 buckets & Vectorize indexes.
+- **Tunnels & Zero Trust**: Exposes local services via `cloudflared tunnel` and manages Cloudflare Access policies.
+
+### 8. `site-launch-ops`
+Production pre-launch SOP & automated audit toolkit:
+- **Security Gate**: Automated plaintext secret/token scanner (`scripts/scan-secrets.mjs`) and `.gitignore` hygiene check before pushing to GitHub Private repos.
+- **Cloudflare Production Setup**: Custom domains, Full (strict) SSL, 301 redirect rules (`www` / trailing slash), ES Module cache-busting, D1 migrations & Email Routing.
+- **Pre-Launch SEO & QA Audit**: Automated static SEO auditor (`scripts/audit-prelaunch-seo.mjs`) verifying `robots.txt`, `sitemap.xml`, TDK, H-tag deduplication, canonicals, JSON-LD & 404 hygiene.
+
+### 9. `spaceship-ops`
+Automated domain & DNS management via Spaceship REST API:
+- **Nameserver Switching**: Seamless migration of domains to Cloudflare DNS.
+- **Batch DNS Operations**: Programmatic CRUD for A, AAAA, CNAME, MX, TXT, and CAA records with async operation polling.
+
+### 10. `stripe-ops`
+Stripe payments & webhook local development workflow:
+- **Webhook Forwarding**: Local event forwarding and signing secret verification via `stripe listen`.
+- **Event Simulation & Logs**: Trigger test payment/subscription lifecycle events (`stripe trigger`) and stream live API logs (`stripe logs tail`).
+
+### 11. `waffo-ops`
+Waffo Pancake global Merchant of Record (MoR) integration:
+- **Local CLI & SDKs**: Sandbox/Production setup, webhook forwarding (`pancake listen`), and `@waffo/pancake-ts` server SDK.
+- **RSA-SHA256 Security**: Request signing with merchant private key and webhook payload verification with platform public key.
 
 ---
 
